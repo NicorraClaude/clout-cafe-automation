@@ -29,7 +29,11 @@ CLAUDE_KEY = os.environ.get("ANTHROPIC_API_KEY", "")
 # A dónde avisar cuando el sistema no sabe algo
 AVISOS_A = ["nicorra@gmail.com", "cafeclout@gmail.com"]
 
-MODELO = "claude-sonnet-4-5"
+# claude-sonnet-4-5 se dio de baja: desde el 03/12/2026 la API devolvía 404 y
+# todas las consultas escalaban. Sonnet 5.5 piensa por defecto y ese pensamiento
+# gasta del mismo max_tokens, así que los pedidos lo apagan con PENSAMIENTO.
+MODELO = "claude-sonnet-5-5"
+PENSAMIENTO = {"type": "between_tools"}
 MAX_POR_CORRIDA = 15          # tope de respuestas por ejecución
 DIAS_ATRAS = 3                # ventana de bandeja a revisar
 
@@ -281,6 +285,7 @@ def decidir(consulta: str, de: str, empresa: str, contexto: str,
     cuerpo = json.dumps({
         "model": MODELO,
         "max_tokens": 900,
+        "thinking": PENSAMIENTO,
         "system": INSTRUCCIONES,
         "messages": [{"role": "user", "content": prompt}],
     }).encode()
@@ -448,7 +453,7 @@ def redactar_borrador(consulta: str, de: str, empresa: str, contexto: str,
         f"{consulta[:3000]}"
     )
     cuerpo = json.dumps({
-        "model": MODELO, "max_tokens": 900, "system": BORRADOR,
+        "model": MODELO, "max_tokens": 900, "thinking": PENSAMIENTO, "system": BORRADOR,
         "messages": [{"role": "user", "content": prompt}],
     }).encode()
     req = urllib.request.Request(
