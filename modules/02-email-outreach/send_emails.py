@@ -72,7 +72,7 @@ def is_corp(rubro: str) -> bool:
 # insertan con {firma}. En el HTML, "WhatsApp" y "clout.ar" van como links
 # (medidos); el texto plano, que es el respaldo, muestra la dirección entera.
 FIRMA = """Nicolás · Clout Café
-WhatsApp: wa.me/5491163729303
+WhatsApp: wa.me/5491178131687
 clout.ar"""
 
 
@@ -458,7 +458,7 @@ BASE_REDIRECT = "https://clout.ar/r/{lead_id}/{email_num}?a={destino}"
 # procesar. clout.ar tiene que ser palabra suelta (no parte de otro dominio).
 PATRON_LINKS = re.compile(
     r"(?P<mail>cafeclout@gmail\.com)"
-    r"|(?P<wa>wa\.me/5491163729303)"
+    r"|(?P<wa>wa\.me/5491178131687)"
     r"|(?P<web>(?<![\w@./-])clout\.ar(?![\w/-]))"
 )
 

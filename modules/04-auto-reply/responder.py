@@ -208,7 +208,7 @@ TONO: rioplatense natural, directo y cordial. Sin exclamaciones de más, sin son
 a robot ni a vendedor. Respuestas cortas: 2 a 5 líneas. Firmá siempre:
 
 Nicolás · Clout Café
-wa.me/5491163729303
+wa.me/5491178131687
 
 NOS PASAN OTRO CONTACTO. Si la persona que contesta nos deriva a otra —"escribile
 a compras@empresa.com", "hablá con Juan, te paso el mail", "yo no me encargo,
@@ -439,7 +439,7 @@ Tono rioplatense, directo y comercial. Texto plano, sin asteriscos ni markdown.
 Firmá siempre así:
 
 Nicolás · Clout Café
-wa.me/5491163729303
+wa.me/5491178131687
 
 Devolvé SOLO el texto del email, sin asunto ni comentarios alrededor."""
 
@@ -687,7 +687,7 @@ def run(dry_run: bool = False, dias: int = DIAS_ATRAS, solo_de: str | None = Non
                     # Y se le contesta a quien nos pasó el dato, en el mismo hilo.
                     gracias = d.get("respuesta") or (
                         f"Gracias, {(lead.get('nombre_contacto') or '').split(' ')[0]}. Le escribo ahora mismo.\n\n"
-                        "Nicolás · Clout Café\nwa.me/5491163729303")
+                        "Nicolás · Clout Café\nwa.me/5491178131687")
                     enviar(de, asunto, gracias, msg_id, str(msg.get("References", "") or ""))
                     registrar(msg_id, lead_id, de, asunto, "derivado", detalle, gracias)
                     marcar_en_gmail(m, num, respondido=True)

@@ -159,7 +159,7 @@ MercadoPago (tarjeta de crédito y débito, transferencia, efectivo en puntos de
 pago). No se aceptan otros medios. Para cuenta corriente o pago a plazo: escalar."""
 
 CONTACTO = """CONTACTO
-WhatsApp 11 6372-9303 · cafeclout@gmail.com · Instagram @clout.cafe · clout.ar"""
+WhatsApp 11 7813-1687 · cafeclout@gmail.com · Instagram @clout.cafe · clout.ar"""
 
 
 # Lo que decían los emails que enviamos. Sin esto, el sistema no entiende
